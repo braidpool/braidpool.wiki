@@ -1,1 +1,1 @@
-Welcome to the braidpool-proposal wiki!
+[BraidPool High Level Specs]
