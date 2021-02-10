@@ -49,6 +49,8 @@ There are two ideas under discussion.
    was suggesting this might not be PPS, but PPLNS. So that is a
    caveat.
 
+TODO: Kulpreet to understand and document Bob's reward rules.
+
 TODO: Decide on the rewards rules system to use.
 
 ### Hubs for Rewards Payouts ###
@@ -75,11 +77,16 @@ We have, publicly availalbe and verifiable shares. I believe we can
 build a mechanism to deliver this only once, i.e. without double
 delivery, to a TH futures contract counterparty.
 
-Couple of ideas to think about:
+Question: Do we need terra hash coin delivery to be trustless and
+censorship resistant?
+
+A few ideas that might be worth looking at are:
 
 1. Using OpenTimestamps to 'spend' TH shares.
 
 2. Use accumulators to track spent TH shares.
+
+3. Can we do something like or use ideas from Blockstack?
 
 
 TODO: Kulpreet to elaborate on the OpenTimestamps and accumulators
