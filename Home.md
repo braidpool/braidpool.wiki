@@ -1,1 +1,1 @@
-[[BraidPool Components|BraidPool-Components]]
+[[Delivering TeraHash coins to futures market makers|TeraHashCoin]]
