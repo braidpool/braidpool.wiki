@@ -16,9 +16,7 @@ We need to do an Atomic Swap here, but with both users on Bitcoin.
    1. Pays Alice if Alice reveals the preimage (S), or
    2. pays Bob after timeout (T/2).
 
-# Alice then spends from the Shares Seal transaction into the address created from #
-
-== From TeraHashcoin.md === 
+### From [[TeraHashcoin.md|TeraHashCoin]]]] ###
 
 An atomic swap can be executed by two parties, Alice and Bob,
 executing the following steps:
@@ -49,13 +47,11 @@ unspent shares anymore.
 TODO: Embed image of how in the reversed roles miner's shares get
 spent. There should be two cases in the image.
 
-In this setup, the market maker first spends 
-
-and spends the Share Seal UTXO to generate the
-contract transaction. The market maker, Bob in the setup above, has to
-still complete the atomic transaction to make sure that Alice can not
-double spend the shares by entering into an atomic swap with another
-market maker.
+In this setup, the market maker first spends the Share Seal UTXO to
+generate the contract transaction. The market maker, Bob in the setup
+above, has to still complete the atomic transaction to make sure that
+Alice can not double spend the shares by entering into an atomic swap
+with another market maker.
 
 If the market doesn't complete the atomic swap, then the miner will
 spend from the contract transaction such that it even if Share Seal is
