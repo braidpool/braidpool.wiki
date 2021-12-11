@@ -1,4 +1,3 @@
-# Swapping Many THC UTXOs for One BTC UTXO #
 
 Miners TeraHashCoins (THCs) have to be swapped with a market makers
 BTC. This document ignore the exchange rate and presents a solution
