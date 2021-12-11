@@ -1,0 +1,46 @@
+# Swapping Many THC UTXOs for One BTC UTXO #
+
+Miners TeraHashCoins (THCs) have to be swapped with a market makers
+BTC. This document ignore the exchange rate and presents a solution
+using Atomic Swaps.
+
+# Atomic Swap Background #
+
+For context, atomic swaps [described
+here](https://bitcointalk.org/index.php?topic=193281.msg2224949#msg2224949)
+work as described below in the [Atomic Swap
+Construction](#atomic-swap-construction) section.
+
+In our case A will be the market maker and B will the miner and to
+support multiple THC UTXOs B includes all the UTXOs they want to spend
+in the input of v THCs in step 7.
+
+# Scalability Concerns #
+
+Miners will have many THC UTXOs that need to be swapped for a single
+BTC UTXO. For example, if THC UTXO are generated at the rate of one
+ever 10 seconds, each miner will have about 8640 THC UTXOs per day. To
+swap two weeks worth of THC UTXOs we need to swap 120,960 THC UTXOs
+with a single BTC UTXO.
+
+Each input into a spending transaction require 36 bytes, for two weeks
+worth of UTXOs we need 120,960 * 36 bytes or around 4.35MB, which is
+clearly a non-starter.
+
+### Atomic Swap Construction ###
+
+1. A picks a random number x
+2. A creates TX1: "Pay w BTC to <B's public key> if (x for H(x) known and signed by B) or (signed by A & B)"
+3. A creates TX2: "Pay w BTC from TX1 to <A's public key>, locked 48 hours in the future, signed by A"
+4. A sends TX2 to B
+5. B signs TX2 and returns to A
+6. A submits TX1 to the network
+7. B creates TX3: "Pay v THCs to <A-public-key> if (x for H(x) known
+   and signed by A) or (signed by A & B)"
+8. B creates TX4: "Pay v THCs from TX3 to <B's public key>, locked 24 hours in the future, signed by B"
+9. B sends TX4 to A
+10. A signs TX4 and sends back to B
+11. B submits TX3 to the network
+12. A spends TX3 giving x
+13. B spends TX1 using x
+
