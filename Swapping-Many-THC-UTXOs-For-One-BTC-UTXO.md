@@ -52,10 +52,24 @@ Size TX1 has a lower bound of (input size + three times size of
 pubkey + size of hashlock), i.e. lower bound of approximately 3 * 20
 or 60 bytes. We leave out the hash lock as we can use PTLC to avoid
 any block space requirement for the commitment based lock. This
-approximately comes to 60 kB per week per 1000 miners.
+approximately comes to 60kB per week per 1000 miners.
+
+TODO(kp): Work out the precise transaction sizes using opcodes.
 
 We should stagger these over a few days so that we don't have a block
 space requirement in a single block.
+
+# Comparing Single Use Seals Method #
+
+Single use seals require two bitcoin transactions for each batch of
+shares. Atomic swap also requires two bitcoin transactions.
+
+The difference is the space required for each of these
+transactions. The atomic swap requires three public keys on the
+funding transactions and one signature when spending it. While seals
+require a single public key and a single signature. So atomic swaps do
+require more bitcoin blockchain space than the seals method.
+
 
 ### Atomic Swap Construction ###
 
