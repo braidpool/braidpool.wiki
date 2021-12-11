@@ -1,6 +1,9 @@
 
 Miners TeraHashCoins (THCs) have to be swapped with a market makers
-BTC. This document ignore the exchange rate and presents a solution
+BTC. We show that atomic swaps impact the THC blockchain and not the
+bitcoin blockchain.
+
+This document ignore the exchange rate and presents a solution
 using Atomic Swaps.
 
 # Atomic Swap Background #
@@ -23,8 +26,36 @@ swap two weeks worth of THC UTXOs we need to swap 120,960 THC UTXOs
 with a single BTC UTXO.
 
 Each input into a spending transaction require 36 bytes, for two weeks
-worth of UTXOs we need 120,960 * 36 bytes or around 4.35MB, which is
-clearly a non-starter.
+worth of UTXOs we need 120,960 * 36 bytes or around 4.35MB.
+
+The requirement of transaction over 4MB is on the THC blockchain and
+not on the the bitcoin blockchain.
+
+With 1000 miners we will need 4GB of swap transactions every two
+weeks. Along with the space requirement for normal THC
+blocks. However, this is not a show stopper as we can prune the
+blockchain to keep one to two months of data. The prune is easy to
+handle because we don't want to allow transactions of THCs more than
+one or two difficulty adjustment periods anyway.
+
+## Space Required On Bitcoin Blockchain ##
+
+If we do scheduled swaps every two weeks then then bitcoin blockchain
+has a predictable blockspace requirement from braidpool.
+
+Each two weeks, for N miners there will be a atomic swap transaction,
+that requires two transactions (Steps 6 and 13
+[below](#atomic-swap-construction)). This leads to block space
+requirement of N * (size(TX1) + size(TX3)).
+
+Size TX1 has a lower bound of (input size + three times size of
+pubkey + size of hashlock), i.e. lower bound of approximately 3 * 20
+or 60 bytes. We leave out the hash lock as we can use PTLC to avoid
+any block space requirement for the commitment based lock. This
+approximately comes to 60 kB per week per 1000 miners.
+
+We should stagger these over a few days so that we don't have a block
+space requirement in a single block.
 
 ### Atomic Swap Construction ###
 
