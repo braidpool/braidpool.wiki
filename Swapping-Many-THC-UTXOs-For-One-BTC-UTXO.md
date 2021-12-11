@@ -43,4 +43,3 @@ clearly a non-starter.
 11. B submits TX3 to the network
 12. A spends TX3 giving x
 13. B spends TX1 using x
-
